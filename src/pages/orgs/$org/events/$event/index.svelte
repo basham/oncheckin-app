@@ -31,7 +31,6 @@
 			<CheckInList
 				checkIns={runners}
 				showCheckInCount={true}
-				showHostCount={true}
 			/>
 		</div>
 	{/if}

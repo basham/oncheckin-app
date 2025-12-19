@@ -1,5 +1,5 @@
 <script>
-	import { pluralize } from '@src/util.js';
+	import { pluralize, sort } from '@src/util.js';
 
 	let {
 		checkIns = [],
@@ -7,11 +7,21 @@
 		showHostCount = false,
 		showLastEventDate = false
 	} = $props();
+	const sortKeys = [
+		[showHostCount, "hostCount", 1],
+		[showCheckInCount, "runCount", 1],
+		[showLastEventDate, (c) => c.lastEvent.dateObj, -1],
+		[true, (c) => c.participant.displayName, 1]
+	];
+	const [, sortKey, sortOrder] = sortKeys.find((sk) => sk.at(0));
+	const sortedCheckIns = $derived(
+		checkIns.sort(sort(sortKey, sortOrder))
+	);
 </script>
 
 {#if checkIns.length}
 	<ul class="list-plain u-gap-2px">
-		{#each checkIns as checkIn}
+		{#each sortedCheckIns as checkIn}
 			<li class="row">
 				<a class="row__content" href={checkIn.url}>
 					<span class="row__primary">{checkIn.participant.displayName}</span>
