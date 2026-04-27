@@ -34,7 +34,7 @@ export const components = createComponents({
 	}),
 	organizes: schemas.tag,
 	person: z.object({
-		name: schemas.text,
+		name: schemas.textOptional,
 		notes: schemas.textOptional,
 		location: schemas.textOptional
 	}),

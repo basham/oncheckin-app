@@ -136,10 +136,9 @@ export async function setParticipant(orgId, id, value) {
 		return;
 	}
 	store.doc.transact(() => {
-		if (value.personName?.trim()) {
-			const { location, notes, personName: name } = value;
-			entity.set(components.person, { location, name, notes });
-		}
+		const { location, notes, personName: name } = value;
+		entity.set(components.person, { location, name, notes });
+
 		if (value.memberName?.trim()) {
 			const { memberName: name } = value;
 			entity.set(components.member, { name });
